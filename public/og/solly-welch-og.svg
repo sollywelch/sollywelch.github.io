@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f6f2eb"/>
+  <rect x="54" y="54" width="1092" height="522" rx="28" fill="#fffdfa" stroke="#ddd6ca" stroke-width="2"/>
+  <text x="90" y="150" fill="#335cff" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="6">SOLLY WELCH</text>
+  <text x="90" y="250" fill="#171717" font-family="Georgia, serif" font-size="72">Forward Deployed Engineer building</text>
+  <text x="90" y="335" fill="#171717" font-family="Georgia, serif" font-size="72">production AI systems</text>
+  <text x="90" y="420" fill="#5a5d66" font-family="Arial, Helvetica, sans-serif" font-size="28">Customer-facing Forward Deployed Engineer from discovery through implementation and production.</text>
+  <rect x="90" y="470" width="270" height="54" rx="27" fill="#171717"/>
+  <text x="125" y="505" fill="#f6f2eb" font-family="Arial, Helvetica, sans-serif" font-size="22">sollywelch.com</text>
+</svg>

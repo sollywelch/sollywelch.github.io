@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f2eb;
+  --surface: #fffdfa;
+  --surface-strong: #f1ebe2;
+  --text: #171717;
+  --muted: #5a5d66;
+  --border: #ddd6ca;
+  --accent: #335cff;
+}
+
+:root[data-theme="dark"] {
+  --background: #111214;
+  --surface: #17191d;
+  --surface-strong: #1f2329;
+  --text: #f5f4f1;
+  --muted: #b2b7c2;
+  --border: #2c3139;
+  --accent: #7c92ff;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
+  margin: 0;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+/* Primary/inverted button that always reads cleanly in both themes */
+.btn-primary {
+  background: var(--text);
+  color: var(--background);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background: #f5f4f1;
+  color: #111214;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 18%, white);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
