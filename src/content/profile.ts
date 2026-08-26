@@ -77,7 +77,6 @@ export const howIWorkStages = [
 ] as const;
 
 export const recognitionItems = [
-  "Finalist, UK Government London Apprentice of the Year, 2025",
   "UK and Ireland Platform Engineering Community Lead at IBM",
   "Mentor to early-career engineers",
   "IBM Developer Author",
