@@ -5,8 +5,7 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { keywords, siteConfig } from "@/content/profile";
-import { absoluteUrl } from "@/lib/utils";
+import { siteConfig } from "@/content/profile";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,58 +22,11 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
   title: {
     default: siteConfig.title,
-    template: "%s | Solly Welch",
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [...keywords],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: siteConfig.siteUrl,
-    siteName: siteConfig.name,
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: siteConfig.socialImage,
-        width: 1200,
-        height: 630,
-        alt: "Solly Welch - Forward Deployed Engineer building AI systems",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.socialImage],
-  },
-};
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  jobTitle: siteConfig.role,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Hampshire",
-    addressCountry: "GB",
-  },
-  url: siteConfig.siteUrl,
-  sameAs: [siteConfig.linkedinUrl, siteConfig.githubUrl],
-  email: siteConfig.email,
-  alumniOf: ["Northeastern University London", "University of Winchester"],
-  knowsAbout: keywords,
-  image: absoluteUrl(siteConfig.socialImage),
 };
 
 export default function RootLayout({
@@ -112,10 +64,6 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
       </body>
     </html>
   );

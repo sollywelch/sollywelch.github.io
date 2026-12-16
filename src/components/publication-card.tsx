@@ -20,7 +20,7 @@ export function PublicationCard({ publication }: { publication: Publication }) {
       <h3 className="text-xl font-semibold tracking-tight text-[var(--text)]">{publication.title}</h3>
       <p className="text-sm leading-6 text-[var(--muted)]">{publication.summary}</p>
       <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text)]">
-        Read item
+        {external ? `Read on ${publication.outlet}` : "Read case study"}
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </span>
     </>

@@ -6,18 +6,17 @@ import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { SystemDiagram } from "@/components/system-diagram";
 import { mitsubishiCaseStudy } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo";
+
+const caseStudyMetadata = pageMetadata(
+  "/work/mitsubishi-intelligent-companion",
+  mitsubishiCaseStudy.title,
+  "Solly Welch’s contribution to a watsonx-powered generative AI solution for Mitsubishi Motors Canada.",
+);
 
 export const metadata: Metadata = {
-  title: "Mitsubishi Motors Canada - Intelligent Companion",
-  description:
-    "Flagship case study covering Solly Welch’s contribution to a watsonx-powered generative AI solution for Mitsubishi Motors Canada.",
-  alternates: { canonical: "/work/mitsubishi-intelligent-companion" },
-  openGraph: {
-    title: "Mitsubishi Motors Canada - Intelligent Companion",
-    description:
-      "Flagship case study covering Solly Welch’s contribution to a watsonx-powered generative AI solution for Mitsubishi Motors Canada.",
-    type: "article",
-  },
+  ...caseStudyMetadata,
+  openGraph: { ...caseStudyMetadata.openGraph, type: "article" },
 };
 
 export default function MitsubishiCaseStudyPage() {
@@ -25,11 +24,11 @@ export default function MitsubishiCaseStudyPage() {
     <>
       <Section className="pb-10">
         <SectionHeading
-          eyebrow="Flagship case study"
+          as="h1" eyebrow="Flagship case study"
           title={mitsubishiCaseStudy.title}
           description={mitsubishiCaseStudy.strapline}
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {mitsubishiCaseStudy.metrics.map((metric) => (
             <MetricCard key={metric.label} label={metric.label} value={metric.value} />
           ))}

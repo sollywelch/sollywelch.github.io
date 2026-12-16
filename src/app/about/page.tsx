@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion";
 import { Section } from "@/components/section";
@@ -7,20 +7,26 @@ import { SectionHeading } from "@/components/section-heading";
 import { educationItems } from "@/content/education";
 import { experienceItems } from "@/content/experience";
 import { biography } from "@/content/profile";
+import { absoluteUrl, pageMetadata, person } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Professional biography and experience overview for Solly Welch, a customer-facing Forward Deployed Engineer building AI systems from discovery to production.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About",
+  "Professional biography and experience overview for Solly Welch, a customer-facing Forward Deployed Engineer building AI systems from discovery to production.",
+);
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: absoluteUrl("/about"),
+        mainEntity: { ...person, description: biography.intro },
+      }} />
       <Section>
         <FadeIn>
-          <SectionHeading eyebrow="About" title="A Forward Deployed Engineer shaped by customer work, ambiguity and ownership." />
+          <SectionHeading as="h1" title="About Solly Welch" />
         </FadeIn>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <FadeIn>

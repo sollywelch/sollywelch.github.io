@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion";
+import { JsonLd } from "@/components/json-ld";
 import { Hero } from "@/components/hero";
 import { CredibilityStrip } from "@/components/credibility-strip";
 import { Section } from "@/components/section";
@@ -19,19 +19,23 @@ import { experienceItems } from "@/content/experience";
 import { projects, mitsubishiCaseStudy } from "@/content/projects";
 import { howIWorkStages, recognitionItems, siteConfig } from "@/content/profile";
 import { publications } from "@/content/publications";
+import { absoluteUrl, pageMetadata, person } from "@/lib/seo";
 import { skillCategories } from "@/content/skills";
 
-export const metadata: Metadata = {
-  title: "Solly Welch - Forward Deployed Engineer building production AI systems",
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("/", siteConfig.title, siteConfig.description);
 
 export default function Home() {
-  const featuredProjects = projects.filter((project) => project.featured || project.slug !== "mitsubishi-intelligent-companion").slice(0, 4);
+  const featuredProjects = projects.slice(0, 4);
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: siteConfig.name,
+        url: absoluteUrl("/"),
+        publisher: person,
+      }} />
       <Hero />
       <CredibilityStrip />
 
@@ -44,7 +48,7 @@ export default function Home() {
               description="The clearest example of Solly’s ability to work directly with stakeholders, shape an AI product under ambiguity and contribute core full-stack delivery inside an enterprise engagement."
             />
             <ConfidentialityNotice message={mitsubishiCaseStudy.confidentialityNote} />
-            <StaggerGroup className="grid gap-4 sm:grid-cols-3">
+            <StaggerGroup className="grid gap-4 sm:grid-cols-2">
               {mitsubishiCaseStudy.metrics.map((metric) => (
                 <StaggerItem key={metric.label}>
                   <MetricCard label={metric.label} value={metric.value} />
@@ -92,7 +96,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Selected work"
             title="A portfolio shaped around delivery, not demos."
-            description="Selected projects show a mix of production AI, rapid enterprise prototypes, technical writing and planned public work that will make Solly’s engineering approach easier to inspect over time."
+            description="Selected projects span production AI, enterprise prototypes, embedded firmware and technical writing."
           />
           <Link href="/work" className="hidden text-sm font-medium text-[var(--muted)] md:inline">
             View all work

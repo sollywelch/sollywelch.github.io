@@ -1,26 +1,23 @@
 export const contentStatus = {
-  email: "sollywelch@rocketmail.com",
   githubUrl: "https://github.com/sollywelch",
   articleUrl: "https://developer.ibm.com/tutorials/integrate-crew-ai-agents-watsonx-orchestrate/",
-  socialImage: "/og/solly-welch-og.svg",
+  socialImage: "/og/solly-welch.png",
   caseStudyArchitecture: "",
 } as const;
 
 export const siteConfig = {
   name: "Solly Welch",
   shortName: "Solly Welch",
-  title: "Solly Welch - Engineer building AI systems",
+  title: "Solly Welch | AI Forward Deployed Engineer at IBM",
   description:
     "Forward Deployed Engineer at IBM building AI systems from discovery and architecture through production deployment.",
-  siteUrl: "https://www.sollywelch.com",
+  siteUrl: "https://sollywelch.com",
   location: "Hampshire, United Kingdom",
   role: "AI Forward Deployed Engineer at IBM",
   workPreference:
     "London, remote UK and roles involving UK or European customer travel",
   linkedinUrl: "https://linkedin.com/in/sollywelch",
   githubUrl: contentStatus.githubUrl,
-  email: contentStatus.email,
-  cvUrl: "/solly-welch-cv.pdf",
   socialImage: contentStatus.socialImage,
   availability:
     "Based in the UK. Open to London, remote and customer-facing roles across Europe.",
@@ -36,10 +33,6 @@ export const heroContent = {
   primaryCta: {
     label: "View selected work",
     href: "/#selected-work",
-  },
-  secondaryCta: {
-    label: "Download CV",
-    href: siteConfig.cvUrl,
   },
   smallText: siteConfig.availability,
 } as const;
@@ -100,8 +93,8 @@ export const opportunityCopy =
 export const contactLinks = [
   {
     label: "Email",
-    href: `mailto:${siteConfig.email}`,
-    value: siteConfig.email,
+    href: "mailto:sollywelch@rocketmail.com",
+    value: "sollywelch@rocketmail.com",
   },
   {
     label: "LinkedIn",
@@ -113,11 +106,6 @@ export const contactLinks = [
     href: siteConfig.githubUrl,
     value: siteConfig.githubUrl,
   },
-  {
-    label: "Download CV",
-    href: siteConfig.cvUrl,
-    value: "PDF résumé",
-  },
 ] as const;
 
 export const footerLinks = [
@@ -127,16 +115,4 @@ export const footerLinks = [
   { label: "About", href: "/about" },
   { label: "Writing", href: "/writing" },
   { label: "Contact", href: "/contact" },
-] as const;
-
-export const keywords = [
-  "Solly Welch",
-  "Forward Deployed Engineer",
-  "Forward Deployed Engineer",
-  "AI Engineer",
-  "Solutions Architect",
-  "Customer-facing engineer",
-  "Generative AI",
-  "RAG",
-  "Full-stack AI systems",
 ] as const;

@@ -1,3 +1,4 @@
+import { carplayCaseStudy } from "@/content/carplay";
 import { contentStatus } from "@/content/profile";
 
 export type ProjectCategory =
@@ -38,7 +39,6 @@ export const projects: Project[] = [
     confidentiality: true,
     metrics: [
       { label: "Interactions recorded", value: "5,000+" },
-      { label: "Commercial engagement supported", value: "$x+" },
       { label: "External recognition", value: "Featured by the Financial Times" },
     ],
     tags: [
@@ -48,6 +48,18 @@ export const projects: Project[] = [
       "Customer delivery",
       "Production path",
     ],
+  },
+  {
+    slug: carplayCaseStudy.slug,
+    title: carplayCaseStudy.title,
+    category: "Personal projects",
+    summary: carplayCaseStudy.summary,
+    description: carplayCaseStudy.subtitle,
+    year: "2026",
+    status: "Delivered",
+    href: carplayCaseStudy.href,
+    featured: true,
+    tags: carplayCaseStudy.tags,
   },
   {
     slug: "enterprise-ai-prototypes",
@@ -114,7 +126,6 @@ export const mitsubishiCaseStudy = {
     "Selected implementation details have been omitted to respect customer confidentiality.",
   metrics: [
     { label: "Interactions", value: "5,000+" },
-    { label: "Engagement supported", value: "$x+" },
     { label: "Recognition", value: "Featured by the Financial Times" },
   ],
   sections: [
@@ -151,7 +162,7 @@ export const mitsubishiCaseStudy = {
     {
       title: "Outcome",
       body:
-        "The solution progressed from pilot towards production use, recorded more than 5,000 interactions and supported a commercial engagement worth more than $x. It also received external recognition through coverage by the Financial Times.",
+        "The solution progressed from pilot towards production use and recorded more than 5,000 interactions. It also received external recognition through coverage by the Financial Times.",
     },
     {
       title: "Lessons and engineering judgement",

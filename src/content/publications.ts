@@ -1,3 +1,4 @@
+import { carplayCaseStudy } from "@/content/carplay";
 import { contentStatus } from "@/content/profile";
 
 export type Publication = {
@@ -10,19 +11,17 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
-    title: "Integrate Crew AI agents with watsonx Orchestrate",
+    title: carplayCaseStudy.title,
+    outlet: "Engineering case study",
+    summary: carplayCaseStudy.summary,
+    href: carplayCaseStudy.href,
+  },
+  {
+    title: "Integrate crewAI multi-agent framework into IBM watsonx Orchestrate",
     outlet: "IBM Developer",
     summary:
       "Shows how agent-based AI software can be integrated with watsonx Orchestrate, with a focus on clear architecture and implementation guidance for developers.",
     href: contentStatus.articleUrl,
     status: "Published",
-  },
-  {
-    title: "Future technical writing",
-    outlet: "Planned",
-    summary:
-      "Future articles, implementation notes or engineering essays coming soon.",
-    href: "/writing",
-    status: "Planned",
   },
 ];

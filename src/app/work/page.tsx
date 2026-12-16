@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ProjectCard } from "@/components/project-card";
@@ -6,12 +5,13 @@ import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { projects } from "@/content/projects";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Selected case studies and projects covering production AI, enterprise prototypes, technical writing and planned public builds by Solly Welch.",
-  alternates: { canonical: "/work" },
-};
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "/work",
+  "Engineering case studies",
+  "Engineering case studies by Solly Welch, including production AI at IBM and a reverse-engineered wireless CarPlay adapter.",
+);
 
 const categories = [
   "Production AI",
@@ -25,7 +25,7 @@ export default function WorkPage() {
   return (
     <Section>
       <SectionHeading
-        eyebrow="Work"
+        as="h1" eyebrow="Work"
         title="Case studies and projects organised around real delivery contexts."
         description="This page groups Solly’s work by the kind of engineering and product problem it represents: production AI systems, enterprise prototypes, technical communication and planned public projects that will become stronger evidence over time."
       />

@@ -28,7 +28,7 @@ export function ProjectCard({ project }: { project: Project }) {
         ))}
       </div>
       {project.metrics?.length ? (
-        <dl className="grid gap-3 sm:grid-cols-3">
+        <dl className="grid gap-3 sm:grid-cols-2">
           {project.metrics.map((metric) => (
             <div key={metric.label} className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4">
               <dt className="text-xs uppercase tracking-[0.18em] text-[var(--muted)]">{metric.label}</dt>

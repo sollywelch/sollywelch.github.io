@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/content/profile";
+
+import { carplayCaseStudy } from "@/content/carplay";
+import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/work", "/work/mitsubishi-intelligent-companion", "/play", "/writing", "/contact"];
+  const routes = ["/", "/about", "/work", "/work/mitsubishi-intelligent-companion", "/play", "/writing", "/contact"];
 
-  return routes.map((route) => ({
-    url: `${siteConfig.siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
-  }));
+  return [
+    ...routes.map((route) => ({ url: absoluteUrl(route) })),
+    { url: absoluteUrl(carplayCaseStudy.href), lastModified: carplayCaseStudy.published },
+  ];
 }

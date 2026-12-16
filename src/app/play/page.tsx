@@ -5,23 +5,19 @@ import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { playPageContent } from "@/content/play";
+import { pageMetadata } from "@/lib/seo";
+
+const playMetadata = pageMetadata(
+  "/play",
+  "1971 MGB GT restoration",
+  "Solly Welch’s long-term restoration and development of a 1971 MGB GT, from bare-metal respray through engine and drivetrain work.",
+);
 
 export const metadata: Metadata = {
-  title: "Play",
-  description:
-    "A quieter engineering project: Solly Welch’s long-term restoration and development of a 1971 MGB GT.",
-  alternates: { canonical: "https://sollywelch.com/play/" },
+  ...playMetadata,
   openGraph: {
-    title: "Play - Solly Welch",
-    description:
-      "A quieter engineering project: Solly Welch’s long-term restoration and development of a 1971 MGB GT.",
-    url: "https://sollywelch.com/play/",
-    images: [
-      {
-        url: playPageContent.hero.image.src,
-        alt: playPageContent.hero.image.alt,
-      },
-    ],
+    ...playMetadata.openGraph,
+    images: [{ url: playPageContent.hero.image.src, alt: playPageContent.hero.image.alt }],
   },
 };
 
