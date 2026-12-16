@@ -4,7 +4,7 @@ The portfolio is a Next.js static site hosted on GitHub Pages.
 
 ## Local development
 
-Use Node.js 24 and run `npm ci` followed by `npm run dev`. Open <http://localhost:3000>.
+Use the Node.js version pinned in `.nvmrc`, which GitHub Actions also uses. With nvm, run `nvm install` from the repository root. Then run `npm ci` followed by `npm run dev` and open <http://localhost:3000>.
 
 Run `npm run lint` and `npm run build` to check changes. The production build exports the site to `out/`.
 
